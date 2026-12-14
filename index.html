@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savon Digiystävä – Digiarjen turvaa. Ihan lähellä.</title>
+<meta name="claude:search" content="Luonnos pohjoissavolaisen digitukipalvelun, Savon Digiystävän, etusivusta. Sivu esittelee kotikäynnit, etäopastuksen ja hinnaston senioreille ja heidän läheisilleen. Ilme on rauhallinen: vaalea tausta, järvensininen ja vihreä korostus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand-primary:#244B63;--brand-secondary:#739BAE;--brand-surface:#DCE8ED;--brand-background:#F7F9FA;--brand-accent:#C58C54;--brand-text:#22343E;--brand-accent-dark:#2F6540;--font-heading:'Lora',Georgia,serif;--font-body:'Source Sans 3',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--brand-background);color:var(--brand-text);font:400 20px/1.55 var(--font-body)}
+h1,h2,h3{font-family:var(--font-heading);font-weight:600;color:var(--brand-primary);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,32px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--brand-primary)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--brand-accent-dark);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:56px 0}
+.draft{background:var(--brand-accent-dark);color:#fff;font-size:16px;padding:8px 24px;text-align:center}
+header.top{background:#fff;border-bottom:1px solid var(--brand-surface)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--brand-primary);font:600 24px var(--font-heading)}
+.menu{background:var(--brand-primary)}
+.menu ul{display:flex;list-style:none;margin:0 auto;padding:0 12px;flex-wrap:wrap}
+.menu a{display:block;color:#fff;font:600 19px var(--font-body);text-decoration:none;padding:14px 18px;border-bottom:4px solid transparent}
+.menu a:hover{background:rgba(255,255,255,.12)}
+.menu a[aria-current=page]{border-bottom-color:#fff}
+.menu a:focus-visible{outline-color:#fff;outline-offset:-4px}
+header.top{position:sticky;top:0;z-index:10}
+@media (max-width:640px){.menu a{padding:12px 12px;font-size:18px}.callbtn{width:100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:10px;font:700 19px var(--font-body);text-decoration:none;border:2px solid transparent}
+.btn-main{background:var(--brand-primary);color:#fff}
+.btn-copper{background:var(--brand-accent-dark);color:#fff}
+.btn-line{background:transparent;color:var(--brand-primary);border-color:var(--brand-primary)}
+.hero{position:relative;padding:72px 0 96px;background:var(--brand-surface);overflow:hidden}
+.hero .lead{font-size:22px}
+.vals{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:24px 0 12px;padding:0}
+.vals li{background:#fff;color:var(--brand-primary);font:700 20px var(--font-body);padding:8px 20px;border-radius:999px;border:2px solid var(--brand-primary)}
+.promise{font-weight:600;color:var(--brand-primary);font-size:21px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;margin-top:28px}
+.card{border-radius:14px;padding:30px}
+.card.light{background:var(--brand-surface)}
+.card.dark{background:var(--brand-primary);color:#fff}
+.card.dark h3{color:#fff}
+.card ul{padding-left:1.2em;margin:0 0 1em}
+.card li{margin-bottom:.35em}
+.tag{display:inline-block;font:700 16px var(--font-body);padding:3px 12px;border-radius:99px;margin-bottom:12px}
+.light .tag{background:#fff;color:var(--brand-primary)}
+.dark .tag{background:#fff;color:var(--brand-primary)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.steps li{counter-increment:s;display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--brand-surface);border-radius:14px;padding:20px 24px}
+.steps li::before{content:counter(s);flex:none;width:44px;height:44px;border-radius:50%;background:var(--brand-primary);color:#fff;font:600 22px/44px var(--font-heading);text-align:center}
+.steps b{display:block;font-size:21px;color:var(--brand-primary)}
+.price{font:600 24px var(--font-heading);margin:.2em 0 .6em}
+.dark .price{color:#fff}
+.pt{border-collapse:collapse;width:100%;max-width:520px;font-size:20px}
+.pt th,.pt td{text-align:left;padding:8px 0;border-bottom:1px solid var(--brand-secondary)}
+.devices{padding:36px 0 8px}
+.dtitle{font:600 26px var(--font-heading);color:var(--brand-primary);margin:0 0 18px}
+.devices ul{display:flex;flex-wrap:wrap;gap:16px 36px;list-style:none;margin:0;padding:0}
+.devices li{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:90px;font:600 19px var(--font-body);color:var(--brand-primary)}
+.band{background:#fff;border-top:1px solid var(--brand-surface);border-bottom:1px solid var(--brand-surface)}
+.ph{background:#E8F2EA;border:1px dashed var(--brand-accent-dark);padding:2px 8px;border-radius:6px;font-weight:600;color:var(--brand-accent-dark)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px;align-items:start}
+.safegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.safeitem{background:#fff;border:1px solid var(--brand-surface);border-top:4px solid var(--brand-primary);border-radius:12px;padding:20px 22px}
+.safeitem h3{font-size:21px;margin-bottom:.4em}
+.safeitem p{margin:0;font-size:19px}
+.secnote{margin-top:10px!important;font-size:17px!important;font-weight:600;color:var(--brand-primary);border-top:1px solid var(--brand-surface);padding-top:10px}
+.safeitem.wide{grid-column:1/-1;background:#fff}
+.safeitem.wide:last-child{background:var(--brand-surface);border-top-color:var(--brand-accent-dark)}
+footer{background:var(--brand-text);color:#fff;padding:40px 0;font-size:17px}
+footer a{color:#fff}
+footer p{max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="draft" role="note">LUONNOS esikatseluun. Hakasulkeissa olevat tiedot ovat paikkamerkkejä, eikä sivua saa julkaista asiakkaille ennen niiden vahvistamista.</div>
+
+<header class="top">
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="Savon Digiystävä, etusivu">
+<svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22 24 7l18 15"/><path d="M11 20v14h26V20"/><path d="M18 27a8 8 0 0 1 12 0M21 31a4 4 0 0 1 6 0"/><path d="M4 41c5-4 9-4 14 0s9 4 14 0 9-4 12 0" stroke="#739BAE"/></svg>
+<span>Savon Digiystävä</span></a>
+<a class="btn btn-copper callbtn" href="#yhteys">Soita <span class="ph" style="background:#fff;margin-left:.4em">[PUHELIN]</span></a>
+</div>
+<nav class="menu" aria-label="Päävalikko"><div class="wrap"><ul>
+<li><a href="#top" aria-current="page">Etusivu</a></li>
+<li><a href="#palvelut">Palvelut ja hinnat</a></li>
+<li><a href="#yhteys">Ota yhteyttä</a></li>
+<li><a href="#turvallisuus">Turvallisuus</a></li>
+</ul></div></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<h1>Digiarjen turvaa.<br>Ihan lähellä.</h1>
+<p class="lead">Paikallista digitukea Pohjois-Savossa. Autamme digiasioissa kotonasi ja pidämme sovitut asiat kunnossa myös jatkossa. Aloita tilaamalla yksittäinen käynti. Jos tarvitset enemmän, sovimme jatkuvasta tuesta tarpeidesi mukaan.</p>
+<ul class="vals" aria-label="Näin toimimme">
+<li>Turvallinen</li><li>Seurallinen</li><li>Kärsivällinen</li>
+</ul>
+<p class="promise">Täällä saa kysyä mitä tahansa. Haluamme opettaa sinut toimimaan jatkossa itsenäisemmin, ilman painetta. Etenemme sinun tahdissasi.</p>
+<div class="cta">
+<a class="btn btn-copper" href="#yhteys">Varaa kotikäynti: <span class="ph" style="background:#fff;margin-left:.4em">[PUHELIN]</span></a>
+<a class="btn btn-line" href="#palvelut">Palvelut ja hinnat</a>
+</div>
+</div>
+<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C150 5 300 55 450 30s300-25 450 0 225 20 300 0V60H0Z" fill="#F7F9FA"/><path d="M0 40C150 20 300 60 450 40s300-20 450 0 225 15 300 0" fill="none" stroke="#739BAE" stroke-width="2"/></svg>
+</div>
+
+<section class="devices" aria-label="Laitteet, joissa autamme"><div class="wrap"><p class="dtitle">Autamme laitteissasi</p><ul><li><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M28 12h8M30 52h4"/></svg><span>Puhelin</span></li><li><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="5"/><path d="M29 50h6"/></svg><span>Tabletti</span></li><li><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="3"/><path d="M4 52h56M24 44v8M40 44v8"/></svg><span>Tietokone</span></li><li><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="52" height="34" rx="3"/><path d="M22 54h20M32 44v10"/></svg><span>Televisio</span></li><li><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#244B63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 26a31 31 0 0 1 44 0M17 34a21 21 0 0 1 30 0M24 42a11 11 0 0 1 16 0"/><circle cx="32" cy="50" r="2.5"/></svg><span>Muut digilaitteet</span></li></ul></div></section>
+<section id="palvelut">
+<div class="wrap">
+<h2>Palvelut ja hinnat</h2>
+<p>Autamme digiasioissa kotonasi tai etänä. Hinnan ja sisällön kerromme aina etukäteen, ja lisätyöt sovitaan ennen kuin teemme ne.</p>
+<h3 style="margin-top:32px">Tyypillisiä käyntejä</h3>
+<p>Tämä on esimerkkejä siitä, mihin käyntiä usein tarvitaan. Voit tuoda myös oman, aivan erilaisen tarpeesi. Käynti kestää tyypillisesti 1–2 tuntia, ja hinta sovitaan aina ennen käyntiä. Voimme myös yhdistää samaan kertaan useita käyntitarpeita asiakkaan tarpeiden mukaan.</p>
+<div class="safegrid">
+<div class="safeitem"><h3>Yleiset ongelmat ja vikatilanteet</h3><p>Laite takkuilee, sovellus ei toimi tai yhteys katkeaa: selvitetään yhdessä, mistä on kyse. Tarvittaessa neuvomme, mistä saat huollon.</p></div>
+<div class="safeitem"><h3>Pankki ja tunnistautuminen</h3><p>Verkkopankin, mobiilivarmenteen ja laskujen maksamisen käyttö.</p><p class="secnote">Käytämme opastuksessa demomateriaalia. Asioit itse omilla tunnuksillasi, me opastamme vierestä. Emme kysy emmekä tallenna salasanoja.</p></div>
+<div class="safeitem"><h3>Terveys- ja hyvinvointipalvelut</h3><p>OmaKanta, ajanvaraus ja muut terveyspalvelut.</p><p class="secnote">Käytämme opastuksessa demomateriaalia. Asioit itse omilla tunnuksillasi, me opastamme vierestä. Emme kysy emmekä tallenna salasanoja.</p></div>
+<div class="safeitem"><h3>Viranomaisasiointi</h3><p>Suomi.fi, Kela ja Vero.</p><p class="secnote">Käytämme opastuksessa demomateriaalia. Asioit itse omilla tunnuksillasi, me opastamme vierestä. Emme kysy emmekä tallenna salasanoja.</p></div>
+<div class="safeitem"><h3>Yhteydenpito ja sosiaalinen media</h3><p>WhatsApp, sähköposti, Facebook ja Instagram.</p></div>
+<div class="safeitem"><h3>Tiedonhaku, arki ja viihde</h3><p>Uutiset, Yle Areena, matkustaminen ja netistä tiedon etsiminen.</p></div>
+<div class="safeitem"><h3>Tietoturva ja laitteet</h3><p>Huijausten tunnistaminen, sovellukset ja asetukset, uuden laitteen käyttöönotto, wifi, tulostin ja televisio.</p></div>
+</div>
+<p style="margin-top:20px"><b>Käytämme asioinnissa demoversiota, ja tunnuksesi pysyvät sinulla.</b></p>
+<h3 style="margin-top:40px">Hinnat</h3>
+<div class="cards">
+<div class="card light">
+<span class="tag">Etänä</span>
+<h3>Etäopastus</h3>
+<p>Opastus puhelimitse tai videoyhteydellä.</p>
+<p class="price">alkaen 39 €</p>
+<p>Hinta sovitaan aina ennen opastusta.</p>
+</div>
+<div class="card dark">
+<span class="tag">Kotonasi</span>
+<h3>Kotikäynti</h3>
+<p>Käynti kotonasi: laitteen käyttöönotto, opastus tai yksittäinen ongelma.</p>
+<p class="price">alkaen 65 €</p>
+<p>Kuopion kaupunkialueella. Hinta sovitaan aina ennen käyntiä.</p>
+<p>Kotikäynnit tehdään enintään 50 km:n säteellä. Matkat 0–20 km sisältyvät hintaan, ja sen jälkeen matkalisä on enintään 30 €.</p>
+</div>
+</div>
+<div class="card light" style="margin-top:24px">
+<h3>Matkalisä kotikäynneillä</h3>
+<table class="pt"><tbody>
+<tr><th scope="row">0–20 km</th><td>sisältyy hintaan</td></tr>
+<tr><th scope="row">21–50 km</th><td>enintään 30 €</td></tr>
+</tbody></table>
+</div>
+<p style="margin-top:24px"><b>Maksuton 15 minuutin alkukartoitus</b> puhelimessa: selvitetään yhdessä, mitä tarvitset. Hinnat sisältävät arvonlisäveron. Kotitalousvähennys on mahdollinen. <span class="ph">[Hinnat vahvistetaan ennen julkaisua]</span></p>
+<div class="card dark" style="margin-top:24px">
+<span class="tag">Tarvittaessa</span>
+<h3>Jatkuva tuki</h3>
+<p>Jos tarvitset säännöllistä tukea, sovimme siitä erikseen. Sisältö, käyntivälit ja hinta räätälöidään tarpeidesi mukaan, ja sovimme ne yhdessä ennen kuin aloitamme.</p>
+</div>
+<div class="cta"><a class="btn btn-copper" href="#yhteys">Varaa kotikäynti: <span class="ph" style="background:#fff;margin-left:.4em">[PUHELIN]</span></a></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="toimii">
+<div class="wrap">
+<h2 id="toimii">Näin Digiystävä toimii</h2>
+<ol class="steps">
+<li><div><b>Ota yhteyttä</b>Soita tai pyydä yhteydenottoa. Kerro tarpeestasi.</div></li>
+<li><div><b>Sovitaan käynti</b>Kerromme hinnan ja sisällön ennen kuin sitoudut mihinkään.</div></li>
+<li><div><b>Tavataan kotonasi</b>Käydään tarpeet läpi, autetaan ja opastetaan yhdessä.</div></li>
+<li><div><b>Valitse jatko</b>Kertakäynti voi riittää, tai voit sopia jatkuvasta tuesta.</div></li>
+<li><div><b>Pidetään asiat kunnossa</b>Jatkuvassa tuessa sovitut tarkistukset ja yhteydenpito tehdään yhdessä sovitun mukaan.</div></li>
+</ol>
+</div>
+</section>
+
+<section id="turvallisuus">
+<div class="wrap">
+<h2>Turvallisuus ja huijaukset</h2>
+<p>Tunnukset pysyvät aina sinulla. Autamme vierestä, emme sinun puolestasi.</p>
+<div class="safegrid">
+<div class="safeitem"><h3>Tunnukset pysyvät sinulla</h3><p>Emme pyydä salasanoja tai pankkitunnuksia.</p></div>
+<div class="safeitem"><h3>Kerromme, mitä teemme</h3><p>Selitämme jokaisen vaiheen ja sen, miksi se tehdään.</p></div>
+<div class="safeitem"><h3>Tunnista huijaukset</h3><p>Opetamme tunnistamaan epäilyttävät viestit ja puhelut.</p></div>
+<div class="safeitem"><h3>Ei yllätyksiä</h3><p>Lisätyöt hyväksytetään aina etukäteen.</p></div>
+<div class="safeitem wide" style="border-top-color:var(--brand-primary)"><h3>Luotettava paikallinen toimija</h3><p>Olemme pohjoissavolainen yritys, ja tukihenkilösi asuu ja toimii samalla alueella kuin sinä. Yrityksen virallinen nimi ja Y-tunnus ovat sivun alareunassa <span class="ph">[YHTIÖN NIMI ja Y-TUNNUS vahvistetaan]</span>. Olemme sinuun yhteydessä ennen käyntiä, ja voit myös itse olla meihin yhteydessä ennen sitä.</p></div>
+<div class="safeitem wide"><h3>Ennakoitavaa ja sinun tarpeisiisi sopivaa</h3><p>Sovimme hinnat yhdessä ennen kuin aloitamme. Palvelut räätälöidään asiakkaan tarpeiden mukaan, joten maksat vain siitä, mitä oikeasti tarvitset. Sinä tiedät aina etukäteen, mitä tapahtuu ja mitä se maksaa.</p></div>
+</div>
+</div>
+</section>
+
+<section id="yhteys" class="band">
+<div class="wrap">
+<h2>Yhteystiedot</h2>
+<p>Soita tai jätä yhteydenottopyyntö. Kerromme, miten edetään.</p>
+<p><b>Puhelin:</b> <span class="ph">[PUHELIN]</span><br><b>Sähköposti:</b> <span class="ph">[SÄHKÖPOSTI]</span><br><b>Toiminta-alue:</b> Pohjois-Savo <span class="ph">[tarkennetaan]</span></p>
+<p>Tietosuoja: <a href="#yhteys">[Tietosuojaseloste tulee tähän]</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><b>Savon Digiystävä</b> · <span>[YHTIÖN NIMI] Oy · Y-tunnus [Y-TUNNUS]</span></p>
+</div>
+</footer>
+</body>
+</html>
